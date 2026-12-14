@@ -1,0 +1,8 @@
+#ifndef FUNCONFIG_H
+#define FUNCONFIG_H
+
+#define CH32V003 1
+#define FUNCONF_USE_HSI 1
+#define FUNCONF_SYSTEM_CORE_CLOCK 48000000
+
+#endif
