@@ -5,11 +5,13 @@
 #define RANDOM_STRENGTH 3
 #include "ch32fun/extralibs/lib_rand.h"
 
-#define NUM_LEDS 12
+#define __u32(x)	((uint32_t) (x))
+
+#define NUM_LEDS __u32(12)
 
 uint32_t ledPins[NUM_LEDS] = {PA1, PA2, PC0, PC1, PC2, PC3, PC4, PC6, PC7, PD4, PD5, PD6};
 
-uint32_t rand_led;
+uint32_t rand_led = 0;
 
 int main (void)
 {
@@ -17,18 +19,17 @@ int main (void)
 	funGpioInitAll();
 	
 	for (uint32_t i = 0; i < NUM_LEDS; i++)
-		funPinMode(ledPins[i], GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);
+		funPinMode(ledPins[i], GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);	//	Setup all pins as outputs
 	
 	while (1)
 	{
-		
 		for (uint32_t i = 0; i < NUM_LEDS; i++)		//	Clear LEDs
 			funDigitalWrite(ledPins[i], FUN_HIGH);
 		
-		rand_led = rand() & 0x000f;
+		rand_led = rand() & __u32(0xff);	//	AND the RNG result to get the LSB (ie. values < 16)	
 
-		if (rand_led > (uint32_t) NUM_LEDS) 
-			rand_led = NUM_LEDS - 1;
+		if (rand_led >= NUM_LEDS) 
+			rand_led =  NUM_LEDS - 1;
 
 		funDigitalWrite(ledPins[rand_led], FUN_LOW);
 
