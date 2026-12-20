@@ -1,0 +1,8 @@
+ch32fun/
+*.md
+*.bin
+*.mkd
+*.lst
+*.hex
+*.map
+*.elf

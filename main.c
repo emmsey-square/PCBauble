@@ -17,23 +17,45 @@ int main (void)
 {
 	SystemInit();
 	funGpioInitAll();
+
+	Delay_Ms(5000);		//	Programming delay to prevent locking out MCU
 	
 	for (uint32_t i = 0; i < NUM_LEDS; i++)
 		funPinMode(ledPins[i], GPIO_Speed_10MHz | GPIO_CNF_OUT_PP);	//	Setup all pins as outputs
 	
-	while (1)
+	RCC->APB1PCENR |= RCC_APB1Periph_PWR;	//	Enable power interface module clock
+	RCC->RSTSCKR |= RCC_LSION;	//	Enable LSI osc
+	while ((RCC->RSTSCKR & RCC_LSIRDY) == 0) {} 	
+
+	EXTI->EVENR |= EXTI_Line9;	//	Enable auto wake
+	EXTI->FTENR |= EXTI_Line9;
+
+	PWR->AWUPSC |= PWR_AWU_Prescaler_4096;	//	Set PSC
+
+	PWR->AWUWR &= ~0x3f;	//	Clear and re-set window compare value
+	PWR->AWUWR |= 63;
+
+	PWR->AWUCSR |= (1 << 1);	//	Enable AWU
+
+	PWR->CTLR |= PWR_CTLR_PDDS;	//	Standby on power down & deep sleep on WFE
+
+	PFIC->SCTLR |= (1 << 2);
+
+	for (;;)
 	{
 		for (uint32_t i = 0; i < NUM_LEDS; i++)		//	Clear LEDs
 			funDigitalWrite(ledPins[i], FUN_HIGH);
 		
-		rand_led = rand() & __u32(0xff);	//	AND the RNG result to get the LSB (ie. values < 16)	
+		rand_led = rand() & __u32(0x0f);	//	AND the RNG result to get the LSB (ie. values < 16)	
 
 		if (rand_led >= NUM_LEDS) 
 			rand_led =  NUM_LEDS - 1;
 
 		funDigitalWrite(ledPins[rand_led], FUN_LOW);
 
-		Delay_Ms(500);
+		__WFE();	// Wait for Events & re-init system
+
+		SystemInit();
 	}
 	
 	return 0;
