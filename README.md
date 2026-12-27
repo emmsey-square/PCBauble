@@ -1,9 +1,18 @@
-#   PCBauble: a CH32V003-based, low-power & low-cost Christmas decoration
+#	PCBauble: a CH32V003-based, low-power & low-cost Christmas decoration
 
-##  Hardware
+##	Hardware
 
-*   CH32V003 in SOP-16 footprint. Every pin is utilised for simple GPIO-based control of the LEDs with the except of the SWIO and RST pins
+*	CH32V003 in SOP-16 footprint. Every pin is utilised for simple GPIO-based control of the LEDs with the except of the SWIO and RST pins
 
-##  Software
+###	Schematic
+![Schematic](schematic.png)
 
-*   I utilised Cnlohr's ch32fun SDK, leveraging the autowake standby functionality of the library to greatly reduce power consumption
+###	PCB - Front
+![PCB Front](front.png)
+
+###	PCB - Back
+![PCB Back](back.jpg)
+
+##	Software
+
+*	I utilised Cnlohr's ch32fun SDK, leveraging the autowake standby functionality of the library to greatly reduce power consumption
