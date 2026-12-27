@@ -6,4 +6,4 @@ ch32fun/
 *.hex
 *.map
 *.elf
-
+*.DS_Store
