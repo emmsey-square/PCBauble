@@ -11,7 +11,7 @@
 ![PCB Front](front.png)
 
 ###	PCB - Back
-![PCB Back](back.jpg)
+![PCB Back](back.png)
 
 ##	Software
 
