@@ -9,9 +9,11 @@
 
 ###	PCB - Front
 ![PCB Front](front.png)
+![Finished PCB Front](front_finished.jpg)
 
 ###	PCB - Back
 ![PCB Back](back.png)
+![Finished PCB Back](back_finished.jpg)
 
 ##	Software
 
