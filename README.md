@@ -19,4 +19,4 @@
 
 ##	Finished Product
 ![Finished PCB](front_finished.jpg)
-![Demo Video](demo.mp4)
+![Demo Video](https://youtube.com/shorts/J8qr6f3vItE?feature=share)
