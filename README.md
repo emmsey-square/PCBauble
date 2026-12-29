@@ -9,12 +9,14 @@
 
 ###	PCB - Front
 ![PCB Front](front.png)
-![Finished PCB Front](front_finished.jpg)
 
 ###	PCB - Back
 ![PCB Back](back.png)
-![Finished PCB Back](back_finished.jpg)
 
 ##	Software
 
 *	I utilised Cnlohr's ch32fun SDK, leveraging the autowake standby functionality of the library to greatly reduce power consumption
+
+##	Finished Product
+![Finished PCB](front_finished.jpg)
+![Demo Video](demo.mp4)
